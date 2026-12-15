@@ -2,6 +2,8 @@ import { OS, Wallet } from '@cosmos-kit/core';
 
 import { ICON } from '../constant';
 
+const ANDROID_INTENT_SUFFIX = '#Intent;package=org.orchestralabs.ariawallet;scheme=ariawallet;end;';
+
 export const AriaMobileInfo: Wallet = {
   name: 'aria-cosmos-mobile',
   prettyName: 'Aria Mobile',
@@ -11,11 +13,6 @@ export const AriaMobileInfo: Wallet = {
   rejectMessage: {
     source: 'Request rejected',
   },
-  downloads: [
-    {
-      link: 'https://chromewebstore.google.com/detail/aria-wallet/cgghllcclkhfpkjhgomhehlebgphifbm',
-    },
-  ],
   walletconnect: {
     name: 'Aria',
     projectId: '70ba37949838afd24f17421f5b6bcfd0',
@@ -40,26 +37,16 @@ export const AriaMobileInfo: Wallet = {
     },
     mobile: {
       native: {
-        ios: 'ariawallet:',
-        android: 'intent:',
+        ios: 'ariawallet://',
+        android: `intent://wc${ANDROID_INTENT_SUFFIX}`,
       },
     },
-    formatNativeUrl: (
-      appUrl: string,
-      wcUri: string,
-      os: OS | undefined,
-      _name: string
-    ): string => {
-      const plainAppUrl = appUrl.split(':')[0];
-      const encodedWcUrl = encodeURIComponent(wcUri);
-      switch (os) {
-        case 'ios':
-          return `${plainAppUrl}://wcV2?${encodedWcUrl}`;
-        case 'android':
-          return `intent://wcV2?${encodedWcUrl}#Intent;package=com.orchestralabs.aria;scheme=ariawallet;end;`;
-        default:
-          return `${plainAppUrl}://wcV2?${encodedWcUrl}`;
+    formatNativeUrl: (_appUrl: string, wcUri: string, os: OS | undefined): string => {
+      const pairingTarget = `wc?uri=${encodeURIComponent(wcUri)}`;
+      if (os === 'android') {
+        return `intent://${pairingTarget}${ANDROID_INTENT_SUFFIX}`;
       }
+      return `ariawallet://${pairingTarget}`;
     },
   },
 };

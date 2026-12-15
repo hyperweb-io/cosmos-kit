@@ -42,6 +42,7 @@
     "url": "https://github.com/hyperweb-io/cosmos-kit/issues"
   },
   "jest": {
+    "preset": "ts-jest",
     "testPathIgnorePatterns": [
       "dist/"
     ],
