@@ -76,6 +76,7 @@
     "@cosmos-kit/omni": "workspace:*",
     "@cosmos-kit/owallet": "workspace:*",
     "@cosmos-kit/shell": "workspace:*",
+    "@cosmos-kit/spider-vault": "workspace:*",
     "@cosmos-kit/tailwind": "workspace:*",
     "@cosmos-kit/trust": "workspace:*"
   },
