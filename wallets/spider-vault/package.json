@@ -8,7 +8,7 @@
       "name": "LUXA Ecosystem"
     }
   ],
-  "homepage": "https://luxaecosystem.xyz/vault",
+  "homepage": "https://spidervault.app",
   "license": "SEE LICENSE IN LICENSE",
   "main": "index.js",
   "module": "esm/index.js",

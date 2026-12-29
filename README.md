@@ -108,7 +108,7 @@ Explore the range of wallet adapters available in our [wallets directory](https:
 <a href="https://vultisig.com/">
   <img width="30px" src="https://raw.githubusercontent.com/hyperweb-io/cosmos-kit/main/public/images/logos/wallets/vultisig.svg" />
 </a>
-<a href="https://luxaecosystem.xyz/vault">
+<a href="https://spidervault.app">
   <img width="30px" src="https://raw.githubusercontent.com/hyperweb-io/cosmos-kit/main/public/images/logos/wallets/spider-vault.png" />
 </a>
 </p>
