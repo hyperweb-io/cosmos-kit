@@ -2,13 +2,16 @@ import { OS, Wallet } from '@cosmos-kit/core';
 
 import { ICON } from '../constant';
 
-const ANDROID_INTENT_SUFFIX = '#Intent;package=org.orchestralabs.ariawallet;scheme=ariawallet;end;';
+const androidPackage = 'org.orchestralabs.ariawallet';
+const playStore = `https://play.google.com/store/apps/details?id=${androidPackage}`;
+const androidIntent = `#Intent;package=${androidPackage};scheme=ariawallet;S.browser_fallback_url=${encodeURIComponent(playStore)};end;`;
 
 export const AriaMobileInfo: Wallet = {
   name: 'aria-cosmos-mobile',
   prettyName: 'Aria Mobile',
   logo: ICON,
   mode: 'wallet-connect',
+  downloads: [{ device: 'mobile', os: 'android', link: playStore }],
   mobileDisabled: () => false,
   rejectMessage: {
     source: 'Request rejected',
@@ -17,34 +20,18 @@ export const AriaMobileInfo: Wallet = {
     name: 'Aria',
     projectId: '70ba37949838afd24f17421f5b6bcfd0',
     encoding: 'base64',
-    // Custom Aria-specific WalletConnect methods for extended functionality
-    requiredNamespaces: {
-      methods: [
-        // Core extended methods
-        'aria_signArbitrary',
-        'aria_sendTx',
-        'aria_verifyArbitrary',
-        // Power features
-        'aria_getKeysSettled',
-        'aria_getChainInfosWithoutEndpoints',
-        // EVM support
-        'aria_signEthereum',
-        // Advanced signing
-        'aria_signDirectAux',
-        'aria_experimentalSignEIP712CosmosTx_v0',
-      ],
-      events: ['aria_keystorechange', 'aria_accountsChanged'],
-    },
+    // WCClient already requests the Cosmos account, Amino and Direct methods.
+    // Requiring extension-only methods here prevents Android from approving the session.
     mobile: {
       native: {
         ios: 'ariawallet://',
-        android: `intent://wc${ANDROID_INTENT_SUFFIX}`,
+        android: `intent://wc${androidIntent}`,
       },
     },
     formatNativeUrl: (_appUrl: string, wcUri: string, os: OS | undefined): string => {
       const pairingTarget = `wc?uri=${encodeURIComponent(wcUri)}`;
       if (os === 'android') {
-        return `intent://${pairingTarget}${ANDROID_INTENT_SUFFIX}`;
+        return `intent://${pairingTarget}${androidIntent}`;
       }
       return `ariawallet://${pairingTarget}`;
     },
