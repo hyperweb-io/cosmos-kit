@@ -11,6 +11,7 @@ import {
   DirectSignDoc,
   SignOptions,
   SignType,
+  State,
   SuggestToken,
   Wallet,
 } from '@cosmos-kit/core';
@@ -37,6 +38,11 @@ import {
 export class AriaClient extends WCClient {
   constructor(walletInfo: Wallet) {
     super(walletInfo);
+  }
+
+  async initAppUrl(): Promise<void> {
+    this.appUrl.data = this.walletInfo.walletconnect?.mobile;
+    this.appUrl.state = State.Done;
   }
 
   // ============================================================================
