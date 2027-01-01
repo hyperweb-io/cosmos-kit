@@ -180,6 +180,9 @@ importers:
       "@cosmos-kit/shell":
         specifier: workspace:*
         version: link:../../wallets/shell/dist
+      "@cosmos-kit/spider-vault":
+        specifier: workspace:*
+        version: link:../../wallets/spider-vault/dist
       "@cosmos-kit/tailwind":
         specifier: workspace:*
         version: link:../../wallets/tailwind/dist
@@ -1611,6 +1614,34 @@ importers:
       secretjs:
         specifier: ^1.12.4
         version: 1.22.1(encoding@0.1.13)
+    devDependencies:
+      makage:
+        specifier: ^0.1.12
+        version: 0.1.12
+    publishDirectory: dist
+
+  wallets/spider-vault:
+    dependencies:
+      "@cosmos-kit/spider-vault-extension":
+        specifier: workspace:*
+        version: link:../spider-vault-extension/dist
+    devDependencies:
+      makage:
+        specifier: ^0.1.12
+        version: 0.1.12
+    publishDirectory: dist
+
+  wallets/spider-vault-extension:
+    dependencies:
+      "@cosmjs/amino":
+        specifier: ">=0.32.3"
+        version: 0.36.2
+      "@cosmjs/proto-signing":
+        specifier: ">=0.32.3"
+        version: 0.36.2
+      "@cosmos-kit/core":
+        specifier: workspace:*
+        version: link:../../packages/core/dist
     devDependencies:
       makage:
         specifier: ^0.1.12
